@@ -1,3 +1,6 @@
+typedef unsigned int  uint;
+typedef unsigned long uint64;
+typedef long int64;
 struct stat;
 struct rtcdate;
 struct pstat; //hw3 getprocs
@@ -21,7 +24,7 @@ int mkdir(const char*);
 int chdir(const char*);
 int dup(int);
 int getpid(void);
-char* sbrk(int);
+
 int sleep(int);
 int uptime(void);
 int getprocs(struct pstat*); //hw3 getprocs
@@ -40,7 +43,8 @@ void printf(const char*, ...);
 char* gets(char*, int max);
 uint strlen(const char*);
 void* memset(void*, int, uint);
-void* malloc(uint);
+char* sbrk(int64 n);
+void* malloc(uint64 n);
 void free(void*);
 int atoi(const char*);
 int memcmp(const void *, const void *, uint);

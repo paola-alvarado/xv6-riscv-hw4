@@ -11,7 +11,7 @@ typedef long Align;
 union header {
   struct {
     union header *ptr;
-    uint size;
+    uint64 size; // hw4 task 6
   } s;
   Align x;
 };
@@ -44,14 +44,17 @@ free(void *ap)
 }
 
 static Header*
-morecore(uint nu)
+morecore(uint64 nu)
 {
   char *p;
   Header *hp;
 
-  if(nu < 4096)
+  if(nu < 4096)                          
     nu = 4096;
-  p = sbrk(nu * sizeof(Header));
+
+  if(nu < 4096) 
+    nu = 4096;
+  p = sbrk((int64)(nu * (uint64)sizeof(Header)));
   if(p == (char*)-1)
     return 0;
   hp = (Header*)p;
@@ -61,7 +64,7 @@ morecore(uint nu)
 }
 
 void*
-malloc(uint nbytes)
+malloc(uint64 nbytes)
 {
   Header *p, *prevp;
   uint nunits;

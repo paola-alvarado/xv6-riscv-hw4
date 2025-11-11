@@ -45,18 +45,19 @@ sys_sbrk(void)
   int n;
   struct proc *p = myproc();
   uint64 oldsz = p->sz;
-
-  if(argint(0, &n) < 0)
+  if(argaddr(0, (uint64*)&n) < 0)
     return -1;
 
-  if(n < 0){
-    uint64 newsz = oldsz + n;
-    if(newsz > oldsz)
-      return -1;
+  if(n >= 0){
+    uint64 add = (uint64)n;
+    if(oldsz + add < oldsz) return -1;   // wrap guard
+    p->sz = oldsz + add;                 // LAZY: do not map pages
+  } else {
+    uint64 newsz = oldsz + n;            // n is negative
+    if(newsz > oldsz) return -1;         
     uvmdealloc(p->pagetable, oldsz, newsz);
     p->sz = newsz;
-  } else {
-    p->sz = oldsz + n;
+
   }
 
   return oldsz;
