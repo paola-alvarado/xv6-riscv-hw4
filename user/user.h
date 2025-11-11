@@ -27,6 +27,7 @@ int uptime(void);
 int getprocs(struct pstat*); //hw3 getprocs
 int  getpriority(void); // hw3 getpriority
 int  setpriority(int); // hw3 setpriority
+uint64 freepmem(void); //hw4 freepmem
 
 // ulib.c
 int stat(const char*, struct stat*);

@@ -39,3 +39,4 @@ entry("uptime");
 entry("getprocs");
 entry("getpriority"); # hw3 getpriority
 entry("setpriority"); # hw3 setpriority
+entry("freepmem"); # hw4 freepmem

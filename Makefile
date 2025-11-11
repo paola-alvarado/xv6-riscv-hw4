@@ -132,6 +132,7 @@ UPROGS=\
 	$U/_grind\
 	$U/_wc\
 	$U/_zombie\
+	$U/_free\
 	$U/_ps\
 	$U/_pstree\
 	$U/_pstest\
@@ -140,7 +141,8 @@ UPROGS=\
 	$U/_task2\
 	$U/_task3\
 	$U/_task4\
-	$U/_pexecx
+	$U/_pexecx\
+	$U/_memory-user
 	
 
 fs.img: mkfs/mkfs README $(UPROGS)

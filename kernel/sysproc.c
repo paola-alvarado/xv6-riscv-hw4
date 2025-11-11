@@ -38,18 +38,28 @@ sys_wait(void)
   return wait(p);
 }
 
-uint64
+uint64 //hw4
 sys_sbrk(void)
 {
-  int addr;
+
   int n;
+  struct proc *p = myproc();
+  uint64 oldsz = p->sz;
 
   if(argint(0, &n) < 0)
     return -1;
-  addr = myproc()->sz;
-  if(growproc(n) < 0)
-    return -1;
-  return addr;
+
+  if(n < 0){
+    uint64 newsz = oldsz + n;
+    if(newsz > oldsz)
+      return -1;
+    uvmdealloc(p->pagetable, oldsz, newsz);
+    p->sz = newsz;
+  } else {
+    p->sz = oldsz + n;
+  }
+
+  return oldsz;
 }
 
 uint64
@@ -124,3 +134,8 @@ sys_setpriority(void){
   return 0;
 }
 
+uint64
+sys_freepmem(void)
+{
+  return freepmem();
+}
